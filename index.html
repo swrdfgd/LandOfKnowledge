@@ -1,449 +1,1070 @@
 <!doctype html>
 <html lang="en">
 <head>
-	<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7489040722194951"
-     crossorigin="anonymous"></script>
-    <meta name="google-adsense-account" content="ca-pub-7489040722194951">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7489040722194951" crossorigin="anonymous"></script>
+  <meta name="google-adsense-account" content="ca-pub-7489040722194951" />
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Land Of Knowledge</title>
   <link rel="icon" type="image/x-icon" href="favicon.ico" />
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js"></script>
-  
-  <script>
-	categories =
-	['Mathematics',
-	'Language',
-	]
-  </script>
-  
-  <script>
-  articleLinks = [];
-  banyakArticleLinks = 1;
-  checkdone = true;
 
-  while (Math.random() < 0.5 || checkdone){
-	document.write('<scr' + 'ipt src="https://swrdfgd.github.io/mathZpace/articleLinks/articleLinks'+(1+Math.floor(Math.random()*banyakArticleLinks))+'.js"></scr' + 'ipt>');
-	checkdone = false
-  }
-	
-  </script>
-  
-  <style>
-    :root{
-      --bg-1: #0f172a;
-      --bg-2: #0b2545;
-      --card: linear-gradient(135deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
-      --glass: rgba(255,255,255,0.04);
-      --accent: #8bd3dd;
-      --muted: #9aa7c0;
-      --radius: 12px;
-      --gap: 16px;
-      --ff: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  <script>
+    var categories = ['Mathematics', 'Language'];
+    var articleLinks = [];
+    var banyakArticleLinks = 1;
+    var checkdone = true;
+
+    while (Math.random() < 0.5 || checkdone) {
+      document.write('<scr' + 'ipt src="https://swrdfgd.github.io/mathZpace/articleLinks/articleLinks' + (1 + Math.floor(Math.random() * banyakArticleLinks)) + '.js"></scr' + 'ipt>');
+      checkdone = false;
     }
-    *{box-sizing:border-box}
-    html,body{height:100%;margin:0;font-family:var(--ff);background:linear-gradient(180deg,var(--bg-1),var(--bg-2));color:#e6eef6}
-    header{padding:20px;display:flex;align-items:center;gap:16px;backdrop-filter: blur(6px);}
-    .logo{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,#6ad7ff,#7d6bff);display:flex;align-items:center;justify-content:center;font-weight:700;color:#012;box-shadow:0 6px 20px rgba(0,0,0,0.4)}
-    .title-wrap{display:flex;flex-direction:column}
-    h1{margin:0;font-size:1.25rem;letter-spacing:0.6px}
-    .app{display:grid;grid-template-columns:260px 1fr;gap:var(--gap);padding:20px;min-height:calc(100vh - 120px);}
-    aside.sidebar{background:var(--card);padding:14px;border-radius:var(--radius);min-height:200px}
-    .link-list{display:flex;flex-direction:column;gap:8px}
-    .link-item{background:var(--glass);padding:10px;border-radius:10px;color:var(--muted);transition:all .18s;text-decoration:none}
-    .link-item:hover{transform:translateX(6px);color:var(--accent)}
-    main{display:flex;flex-direction:column;gap:var(--gap)}
-    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
-    .card{background:var(--card);padding:14px;border-radius:12px;min-height:88px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .18s,box-shadow .18s}
-    .card:hover{transform:translateY(-6px);box-shadow:0 12px 30px rgba(0,0,0,0.45)}
-    .card a{color:var(--accent);font-weight:700;text-decoration:none}
-    .meta{font-size:0.82rem;color:var(--muted)}
-    footer{padding:14px 20px;color:var(--muted);font-size:0.9rem}
-    footer .article-links{margin-top:8px;display:flex;flex-wrap:wrap;gap:10px}
-    footer .article-links a{color:var(--accent);text-decoration:none;font-size:0.85rem}
-    footer .article-links a:hover{text-decoration:underline}
-    .video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem;margin-top:2rem}
-    .video-card{background:var(--card);padding:1rem;border-radius:10px}
-    .loading-indicator{text-align:center;font-size:1rem;color:var(--muted);padding:1rem}
-    iframe{width:100%;height:200px;border:none}
-    @media (max-width:880px){.app{grid-template-columns:1fr}header{padding:12px}.logo{width:48px;height:48px}}
+  </script>
+
+  <!-- Generator Background di HEAD agar dieksekusi SEBELUM halaman dirender (Anti-Kedip) -->
+  <script>
+    function getRandomHex() {
+      const letters = '0123456789ABCDEF';
+      let color = '#';
+      for (let i = 0; i < 6; i++) {
+        color += letters[Math.floor(Math.random() * 16)];
+      }
+      return color;
+    }
+
+    function generateRandomGradient() {
+      let numberOfColors = 1;
+      while (Math.random() < 0.5 && numberOfColors < 5) {
+        numberOfColors++;
+      }
+
+      let generatedColors = [];
+      for (let i = 0; i < numberOfColors; i++) {
+        generatedColors.push(getRandomHex());
+      }
+
+      const gradientTypes = ['linear-gradient', 'radial-gradient', 'conic-gradient'];
+      const selectedType = gradientTypes[Math.floor(Math.random() * gradientTypes.length)];
+
+      if (numberOfColors === 1) {
+        return generatedColors[0];
+      } else {
+        let randX = Math.floor(Math.random() * 101);
+        let randY = Math.floor(Math.random() * 101);
+
+        if (selectedType === 'linear-gradient') {
+          let randomAngle = Math.floor(Math.random() * 360);
+          return `linear-gradient(${randomAngle}deg, ${generatedColors.join(', ')})`;
+        } else if (selectedType === 'radial-gradient') {
+          return `radial-gradient(circle at ${randX}% ${randY}%, ${generatedColors.join(', ')})`;
+        } else if (selectedType === 'conic-gradient') {
+          let randomAngle = Math.floor(Math.random() * 360);
+          let conicColors = [...generatedColors];
+          if (Math.random() < 0.5) {
+            conicColors.push(conicColors[0]);
+          }
+          return `conic-gradient(from ${randomAngle}deg at ${randX}% ${randY}%, ${conicColors.join(', ')})`;
+        }
+      }
+    }
+
+    const pageBackground = generateRandomGradient();
+    document.write(`<style>
+      body {
+        background: ${pageBackground} !important;
+        background-attachment: fixed !important;
+      }
+    </style>`);
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', 'Segoe UI', sans-serif;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      color: #333;
+    }
+
+    /* HEADER & NAVIGASI */
+    header {
+      background: transparent;
+      border-bottom: none;
+      box-shadow: none;
+      padding: 2rem 1rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    header img.logo {
+      height: 110px;
+      width: auto;
+      max-width: 100%;
+      border-radius: 20px;
+      margin-bottom: 0.9rem;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    header h1 {
+      margin: 0 0 1rem;
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: #ffffff;
+      text-shadow:
+        -1px -1px 0 #000,
+         1px -1px 0 #000,
+        -1px  1px 0 #000,
+         1px  1px 0 #000,
+         0px  2px 8px rgba(0, 0, 0, 0.7);
+    }
+
+    .header-nav {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .header-nav a {
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      color: #333;
+      text-decoration: none;
+      padding: 8px 24px;
+      border-radius: 25px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .header-nav a:hover {
+      background: rgba(255, 255, 255, 0.95);
+      color: #ff477e;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.18);
+    }
+
+    .header-nav a.donate-pill {
+      background: rgba(0, 112, 186, 0.85);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+
+    .header-nav a.donate-pill:hover {
+      background: #0070ba;
+      color: #ffffff;
+    }
+
+    .container {
+      display: flex;
+      flex: 1;
+      max-width: 1400px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 250px;
+      background: rgba(40, 30, 60, 0.6);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: white;
+      padding: 1.5rem;
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+      flex-shrink: 0;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .sidebar li {
+      margin-bottom: 12px;
+    }
+
+    .sidebar a {
+      color: white;
+      text-decoration: none;
+      font-weight: 400;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      padding: 6px 10px;
+      border-radius: 10px;
+      transition: color 0.3s ease, transform 0.3s ease, background 0.3s ease;
+    }
+
+    .sidebar a:hover {
+      color: #ffd1dc !important;
+      transform: translateX(5px);
+    }
+
+    .sidebar a.active-cat {
+      background: rgba(255, 255, 255, 0.18);
+      font-weight: 600;
+      color: #ffd1dc !important;
+    }
+
+    /* KONTEN UTAMA */
+    main {
+      flex: 1;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+      min-width: 0;
+    }
+
+    .button-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      align-content: start;
+    }
+
+    .math-button {
+      width: 100%;
+      height: 100%;
+      min-height: 85px;
+      padding: 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      text-shadow:
+        -1px -1px 0 #000,
+         1px -1px 0 #000,
+        -1px  1px 0 #000,
+         1px  1px 0 #000,
+         0px  0px 4px rgba(0, 0, 0, 0.8);
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      border-radius: 16px;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .math-button:hover {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .button-grid a {
+      text-decoration: none;
+    }
+
+    /* VIDEO GRID */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .video-card {
+      background: rgba(40, 30, 60, 0.6);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      padding: 1rem;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .video-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.28);
+    }
+
+    .video-card iframe {
+      width: 100%;
+      height: 200px;
+      border: none;
+      border-radius: 10px;
+      background: #000;
+    }
+
+    .video-card a {
+      margin-top: 0.4rem;
+      color: #ffb7b2;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .video-card a:hover {
+      color: #ffffff;
+    }
+
+    .loading-indicator {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 120px;
+      font-size: 1.25rem;
+      color: white;
+      font-weight: 600;
+      text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 0.5; transform: scale(0.98); }
+      50% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0.5; transform: scale(0.98); }
+    }
+
+    /* FOOTER */
+    footer {
+      background: rgba(30, 20, 50, 0.8);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: white;
+      padding: 2rem;
+      text-align: left;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    footer ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: center;
+    }
+
+    .blog-links {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .blog-links:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .blog-links:empty {
+      display: none !important;
+    }
+
+    .blog-links a {
+      margin: 0.2rem 0;
+      color: #ffb7b2;
+      text-decoration: none;
+      transition: color 0.3s ease;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .blog-links a:hover {
+      color: #ffffff;
+    }
+
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 900px) {
+      .container {
+        flex-direction: column;
+      }
+      .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        text-align: center;
+        box-sizing: border-box;
+      }
+      .sidebar a {
+        justify-content: center;
+      }
+      .button-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      header img.logo {
+        height: 85px;
+      }
+      .header-nav {
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+      }
+      .header-nav a {
+        width: 80%;
+        text-align: center;
+      }
+      .button-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
   <header>
-    <img src="icon.png" alt="icon" class="logo">
-    <div class="title-wrap">
-      <h1>Land Of Knowledge</h1>
-    </div>
-	<div style="margin-left:auto;">
-    <a href="https://www.paypal.com/paypalme/wodymaple" target="_blank"
-       style="background:#0070ba; color:white; padding:8px 16px; border-radius:6px;
-              font-weight:bold; text-decoration:none; box-shadow:0 3px 8px rgba(0,0,0,0.3);">
-      💙 Donate
-    </a>
-  </div>
+    <img src="icon.png" alt="Logo Land Of Knowledge" class="logo" onerror="this.style.display='none'">
+    <h1>Land Of Knowledge</h1>
+    <nav class="header-nav">
+      <a href="https://swrdfgd.github.io/" target="_blank" rel="noopener">swrdfgd Hub</a>
+      <a href="https://www.paypal.com/paypalme/wodymaple" target="_blank" rel="noopener" class="donate-pill">&#128153; Donate</a>
+    </nav>
   </header>
-  <div class="app">
+
+  <div class="container">
     <aside class="sidebar">
-      <div class="link-list">
-		<a class="link-item" href="https://swrdfgd.github.io/KiankoLand/" target="_blank">Kianko Land</a>
-		<a id="omnibutton" class="link-item" href="#" onclick="generateLinks(12,'')">Omni</a>
-		<script>
-			const omnis = ['Omni', 'Jack', 'All', 'All Trades', 'Jack of All Trades', 'Multi', 'Multitalent', 'General', 'Generalist','Versatile', 'Polymath', 'Universal', 'All-rounder', 'Eclectic','Adaptable', 'Broad-based', 'Multipurpose', 'Protean', 'Cross-functional', 'Resourceful', 'Hybrid','Broad Knowledge'];
-			document.getElementById('omnibutton').innerHTML = omnis[Math.floor(Math.random()*omnis.length)];
-		</script>
-		<a id ="Cat1" class="link-item" href="#" onclick="generateLinks(12,'Mathematics')">Mathematics</a>
-		<a id ="Cat2" class="link-item" href="#" onclick="generateLinks(12,'Biology')">Biology</a>
-		<a id ="Cat3" class="link-item" href="#" onclick="generateLinks(12,'Linguistics')">Linguistics</a>
-        <!--<span id="Cat3"><a class="link-item" href="#" onclick="generateLinks(12,'Language')">Language</a></span>-->
-        <a class="link-item" href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank">PubMed</a>
-      </div>
-	  <div class="iklanan" data-format="vertikal" style="display: flex; justify-content: center; align-items: center; margin: 20px auto; max-width: 100%; overflow: hidden;"></div>
-		<script src="https://swrdfgd.github.io/iklanan.js"></script>
+      <ul id="sidebar-menu">
+        <li><a href="https://swrdfgd.github.io/KiankoLand/" target="_blank" rel="noopener">Kianko Land</a></li>
+        <li><a id="omnibutton" class="active-cat" href="#" onclick="selectCategory(this, '')">Omni</a></li>
+        <li><a id="Cat1" href="#" onclick="selectCategory(this, 'Mathematics')">Mathematics</a></li>
+        <li><a id="Cat2" href="#" onclick="selectCategory(this, 'Biology')">Biology</a></li>
+        <li><a id="Cat3" href="#" onclick="selectCategory(this, 'Linguistics')">Linguistics</a></li>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="noopener">PubMed</a></li>
+      </ul>
+      <div class="iklanan" data-format="vertikal" style="display: flex; justify-content: center; align-items: center; margin: 20px auto; max-width: 100%; overflow: hidden;"></div>
     </aside>
+
     <main>
-      <section class="grid" id="links-grid" aria-live="polite"></section>
-	  <section>
-		<div class="iklanan" data-format="horizontal" style="display: flex; justify-content: center; align-items: center; margin: 20px auto; max-width: 100%; overflow: hidden;"></div>
-		<script src="https://swrdfgd.github.io/iklanan.js"></script>
-	  </section>
+      <section class="button-grid" id="links-grid" aria-live="polite"></section>
+
       <section>
         <div id="videoContainer" class="video-grid"></div>
       </section>
     </main>
   </div>
-  <footer>
-	<!--
-    <div>This page contains general knowledge resources: Wikipedia, journals, museums, science portals, and open courses.</div>
-	-->
-	
-    <div class="article-links">
-      	<ul>
-		<li class="blog-links" id="blog-links0"></li>
-		<li class="blog-links" id="blog-links1"></li>
-		<li class="blog-links" id="blog-links2"></li>
-		<li class="blog-links" id="blog-links3"></li>
-		<li class="blog-links" id="blog-links4"></li>
-		</ul>
-    </div>
-	
-  </footer>
-  <script>
-	let sources = [];
-	
-	function resourceRefresh(cat){
-		if (cat == ''){
-			sources = [
-			  {title: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Special:Random'},
-			  {title: 'Britannica', url: 'https://www.britannica.com/'},
-			  {title: 'National Geographic', url: 'https://www.nationalgeographic.com/'},
-			  {title: 'NASA', url: 'https://www.nasa.gov/'},
-			  {title: 'arXiv', url: 'https://arxiv.org/'},
-			  {title: 'Google Scholar', url: 'https://scholar.google.com/'},
-			  {title: 'PubMed', url: 'https://pubmed.ncbi.nlm.nih.gov/'},
-			  {title: 'Education.com', url: 'https://www.education.com/'},
-			  //{title: "MPI", url: `http://repository.mediapenerbitindonesia.com/${1+Math.floor(Math.random()*843)}` },
-			  {title: 'mathZpace', url: 'https://swrdfgd.github.io/mathZpace/'},
-			  {title: 'Academia', url: `https://www.academia.edu/${1+Math.floor(Math.random()*105601664)}`},
-			  {title: "Project Gutenberg", url: `https://www.gutenberg.org/files/${1+Math.floor(Math.random()*52452)}` },
-			  {title: "Project Gutenberg", url: `https://www.gutenberg.org/ebooks/${1+Math.floor(Math.random()*52452)}` },
-			  {title: 'Nature', url: 'https://www.nature.com/'},			  
-			  {title: 'Random Website Lists', url: 'https://swrdfgd.github.io/RandomWebsite/'},			  
-			  {title: 'Random Links', url: 'https://swrdfgd.github.io/RandomLinks/'},			  
-			  {title: 'Atlantis Press', url: 'https://www.atlantis-press.com/'},			  
-			  {title: 'CORE', url: 'https://core.ac.uk/'},	
-			  {title: 'Grammarly Blog', url: 'https://www.grammarly.com/blog/'},	
-			  {title: "JAMA Network", url: `https://jamanetwork.com/journals/jamaophthalmology/article-abstract/${1+Math.floor(Math.random()*621197)}` },			  		  
-			  {title: "SpringerLink", url: `https://link.springer.com/` },			  		  
-			  {title: "Zenius Blog", url: `https://www.zenius.net/blog/` },			  		  
-			  {title: "USDA Plants Database", url: `https://plants.usda.gov/` },			  		  
-			  {title: "Springer Nature", url: `https://www.springernature.com/` },	
-			  {title: "Universitas Hasanuddin Repository", url: `https://repository.unhas.ac.id/id/eprint/${1+Math.floor(Math.random()*27688)}` },
-			  {title: "OneLook Thesaurus", url: `https://onelook.com/thesaurus/` },
-			  {title: "Jurnal Teknologi Mineral dan Batubara", url: `https://jurnal.tekmira.esdm.go.id/index.php/minerba` },
-			  {title: "Repository UIN Sumatera Utara", url: `http://repository.uinsu.ac.id/${1+Math.floor(Math.random()*1210)}` },
-			  {title: "Random StackExchange Question", url: `https://swrdfgd.github.io/RandomStackQuestion/` },
-			  {title: "U.S. Fish and Wildlife Service", url: `https://www.fws.gov/` },
-			  {title: "Sriwijaya University Repository", url: `https://repository.unsri.ac.id/${1+Math.floor(Math.random()*192932)}` },
-			  {title: "Z-Library", url: `https://z-library.im/` },
-			  {title: "LibGen", url: `https://libgen.im/` },
-			  {title: "E-Books Directory", url: `https://www.e-booksdirectory.com/details.php?ebook=${1+Math.floor(Math.random()*12507)}` },
-			  {title: "Internet Archive", url: `https://archive.org/` },
-			  {title: "Z-Library", url: `https://z-lib.gd/` },
-			  {title: "PDFDRIVE", url: `https://www.pdfdrive.com/` },
-			  {title: "Shadow Libraries", url: `https://shadowlibraries.github.io/` },
-			  {title: "Anna's Archive", url: `https://annas-archive.gl/` },
-			  {title: "Harmonic", url: `https://harmonic.fun/` },
-			  {title: "Scribd", url: `https://www.scribd.com/document/${1+Math.floor(Math.random()*786933720)}` },
-			  {title: "Bimbingan Alumni UI", url: `https://bimbinganalumniui.com/edukasi/pelajaran/read/${1+Math.floor(Math.random()*691)}` },
-			  {title: "Bimbingan Alumni UI", url: `https://bimbinganalumniui.com/edukasi/pelajaran/baca/${1+Math.floor(Math.random()*78)}` },
-			  {title: "Bimbingan Alumni UI", url: `https://bimbinganalumniui.com/edukasi/pelajaran/topik/${1+Math.floor(Math.random()*590)}` },
-			  {title: "Random Youtube Video", url: `https://swrdfgd.github.io/RandomYoutubeVideos/` },
-			  {title: "SciSpace", url: `https://scispace.com/` },
-			  {title: "Animal Spot", url: `https://www.animalspot.net/` },
-			  {title: "MedlinePlus", url: `https://medlineplus.gov/` },
-			  {title: "Z-Library Project", url: `https://z-lib.cc/` },
-			  {title: "Scottish Kilts And Clan History Facebook Forum", url: `https://web.facebook.com/groups/48433854513/` },
-			  {title: "Fold3", url: `https://www.fold3.com/record/${1+Math.floor(Math.random()*83203898)}` },
-			  {title: "ScienceDirect", url: `https://www.sciencedirect.com/` },
-			  {title: "Gamepressure", url: `https://www.gamepressure.com/` },
-			  {title: "National Library of Medicine", url: `https://www.ncbi.nlm.nih.gov/datasets/taxonomy/${1+Math.floor(Math.random()*5192)}` },
-			  {title: "Sefaria Library", url: `https://www.sefaria.org/` },
-			];
-		return
-		}
-		
-		if (cat == 'Mathematics'){
-			sources = [
-			  {title: 'mathZpace', url: 'https://swrdfgd.github.io/mathZpace/'},
-			  {title: "Harmonic", url: `https://harmonic.fun/` },
-			];
-			return
-		}
-		
-		if (cat == 'Biology'){
-			sources = [
-			  {title: "USDA Plants Database", url: `https://plants.usda.gov/` },
-			  {title: "U.S. Fish and Wildlife Service", url: `https://www.fws.gov/` },
-			  {title: "Animal Spot", url: `https://www.animalspot.net/` },
-			];
-			return
-		}
-		if (cat == 'Linguistics'){
-			sources = [
-			  {title: "OneLook Thesaurus", url: `https://onelook.com/thesaurus/` },
-			];
-			return
-		}
-	}
-	
-    function el(tag, attrs={}, txt=''){const e=document.createElement(tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(txt) e.textContent=txt;return e;}
-    const grid=document.getElementById('links-grid');
-    function clearGrid(){grid.innerHTML='';}
-    function makeCard(title,url){const c=el('article',{class:'card'});const top=el('div');top.appendChild(el('div',{style:'font-weight:700;font-size:0.98rem'},title));const a=el('a',{href:url,target:'_blank',rel:'noopener'},'Open →');c.appendChild(top);c.appendChild(a);return c;}
-    
-	function generateLinks(count=12,cat=''){
-		clearGrid();
-		resourceRefresh(cat)
-		count = Math.min(count,sources.length);
-		for(let i=0;i<count;i++){
-			const pick=sources[Math.floor(Math.random()*sources.length)];
-			const card=makeCard(pick.title,pick.url);grid.appendChild(card);
-		}
-	}
-    generateLinks();
 
-    const videoContainer=document.getElementById("videoContainer");
-    let daftarApi=["AIzaSyBwwv3LrgSG3NcETgahW-3-_DyP74GwViA","AIzaSyB7TX3CfUSUBnWnNP9CGBjLzmfIeo6SpfM","AIzaSyCqKzTy1eRi9ydH7a1E-jgbBfZVNcpOLGQ"];
-    let daftarKata=[];
-    async function tambahKataDariWikipediaRandom(jumlahArtikel=5){
-      try{
-        const url=`https://en.wikipedia.org/w/api.php?action=query&list=random&rnlimit=${jumlahArtikel}&format=json&origin=*`;
-        const res=await fetch(url);
-        const data=await res.json();
-        for(const page of data.query.random){
-          daftarKata.push(page.title);
-          try{
-            const contentUrl=`https://en.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=true&titles=${encodeURIComponent(page.title)}&format=json&origin=*`;
-            const contentRes=await fetch(contentUrl);
-            const contentData=await contentRes.json();
-            const pageId=Object.keys(contentData.query.pages)[0];
-            const text=contentData.query.pages[pageId].extract || '';
-            const words=text.split(/\W+/).filter(w=>w.length>3);
-            for(let i=0;i<5&&i<words.length;i++){
-              daftarKata.push(words[Math.floor(Math.random()*words.length)]);
-            }
-          }catch(e){console.error('Failed to get page content:',e);}
-        }
-      }catch(e){console.error('Failed to get random titles:',e);}
+  <div class="iklanan" data-format="horizontal" style="display: flex; justify-content: center; align-items: center; margin: 20px auto; max-width: 100%; overflow: hidden;"></div>
+  <script src="https://swrdfgd.github.io/iklanan.js"></script>
+
+  <footer>
+    <ul id="footer-links-list"></ul>
+  </footer>
+
+  <script>
+    const omnis = [
+      'Omni', 'Jack', 'All', 'All Trades', 'Jack of All Trades', 'Multi',
+      'Multitalent', 'General', 'Generalist', 'Versatile', 'Polymath',
+      'Universal', 'All-rounder', 'Eclectic', 'Adaptable', 'Broad-based',
+      'Multipurpose', 'Protean', 'Cross-functional', 'Resourceful',
+      'Hybrid', 'Broad Knowledge'
+    ];
+    document.getElementById('omnibutton').textContent = omnis[Math.floor(Math.random() * omnis.length)];
+
+    function shuffleArray(array) {
+      const newArray = [...array];
+      for (let i = newArray.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+      }
+      return newArray;
     }
-    function renderVideos(videoIds){
-      videoContainer.innerHTML="";
-      videoIds.forEach(vid=>{
-        const card=document.createElement("div");
-        card.className="video-card";
-        card.innerHTML=`<iframe src="https://www.youtube.com/embed/${vid}" allowfullscreen></iframe><div id="title-${vid}" style="margin-top:0.5rem;font-weight:bold;">Loading title...</div><a href="https://www.youtube.com/watch?v=${vid}" target="_blank">Watch on YouTube</a>`;
-        videoContainer.appendChild(card);
-        fetch(`https://www.googleapis.com/youtube/v3/videos?id=${vid}&key=${daftarApi[Math.floor(Math.random()*daftarApi.length)]}&part=snippet`).then(res=>res.json()).then(data=>{
-          const title=data.items[0]?.snippet?.title||"No Title Available";
-          document.getElementById(`title-${vid}`).innerText=title;
-        });
+
+    function getRandomInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    let sources = [];
+    let daftarKata = [];
+
+    function resourceRefresh(cat) {
+      if (cat === '') {
+        sources = [
+          { title: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Special:Random' },
+          { title: 'Britannica', url: 'https://www.britannica.com/' },
+          { title: 'National Geographic', url: 'https://www.nationalgeographic.com/' },
+          { title: 'NASA', url: 'https://www.nasa.gov/' },
+          { title: 'arXiv', url: 'https://arxiv.org/' },
+          { title: 'Google Scholar', url: 'https://scholar.google.com/' },
+          { title: 'PubMed', url: 'https://pubmed.ncbi.nlm.nih.gov/' },
+          { title: 'Education.com', url: 'https://www.education.com/' },
+          { title: 'mathZpace', url: 'https://swrdfgd.github.io/mathZpace/' },
+          { title: 'Academia', url: `https://www.academia.edu/${1 + Math.floor(Math.random() * 105601664)}` },
+          { title: 'Project Gutenberg', url: `https://www.gutenberg.org/files/${1 + Math.floor(Math.random() * 52452)}` },
+          { title: 'Project Gutenberg', url: `https://www.gutenberg.org/ebooks/${1 + Math.floor(Math.random() * 52452)}` },
+          { title: 'Nature', url: 'https://www.nature.com/' },
+          { title: 'Random Website Lists', url: 'https://swrdfgd.github.io/RandomWebsite/' },
+          { title: 'Random Links', url: 'https://swrdfgd.github.io/RandomLinks/' },
+          { title: 'Atlantis Press', url: 'https://www.atlantis-press.com/' },
+          { title: 'CORE', url: 'https://core.ac.uk/' },
+          { title: 'Grammarly Blog', url: 'https://www.grammarly.com/blog/' },
+          { title: 'JAMA Network', url: `https://jamanetwork.com/journals/jamaophthalmology/article-abstract/${1 + Math.floor(Math.random() * 621197)}` },
+          { title: 'SpringerLink', url: 'https://link.springer.com/' },
+          { title: 'Zenius Blog', url: 'https://www.zenius.net/blog/' },
+          { title: 'USDA Plants Database', url: 'https://plants.usda.gov/' },
+          { title: 'Springer Nature', url: 'https://www.springernature.com/' },
+          { title: 'Universitas Hasanuddin Repository', url: `https://repository.unhas.ac.id/id/eprint/${1 + Math.floor(Math.random() * 27688)}` },
+          { title: 'OneLook Thesaurus', url: 'https://onelook.com/thesaurus/' },
+          { title: 'Jurnal Teknologi Mineral dan Batubara', url: 'https://jurnal.tekmira.esdm.go.id/index.php/minerba' },
+          { title: 'Repository UIN Sumatera Utara', url: `http://repository.uinsu.ac.id/${1 + Math.floor(Math.random() * 1210)}` },
+          { title: 'Random StackExchange Question', url: 'https://swrdfgd.github.io/RandomStackQuestion/' },
+          { title: 'U.S. Fish and Wildlife Service', url: 'https://www.fws.gov/' },
+          { title: 'Sriwijaya University Repository', url: `https://repository.unsri.ac.id/${1 + Math.floor(Math.random() * 192932)}` },
+          { title: 'Z-Library', url: 'https://z-library.im/' },
+          { title: 'LibGen', url: 'https://libgen.im/' },
+          { title: 'E-Books Directory', url: `https://www.e-booksdirectory.com/details.php?ebook=${1 + Math.floor(Math.random() * 12507)}` },
+          { title: 'Internet Archive', url: 'https://archive.org/' },
+          { title: 'Z-Library', url: 'https://z-lib.gd/' },
+          { title: 'PDFDRIVE', url: 'https://www.pdfdrive.com/' },
+          { title: 'Shadow Libraries', url: 'https://shadowlibraries.github.io/' },
+          { title: "Anna's Archive", url: 'https://annas-archive.gl/' },
+          { title: 'Harmonic', url: 'https://harmonic.fun/' },
+          { title: 'Scribd', url: `https://www.scribd.com/document/${1 + Math.floor(Math.random() * 786933720)}` },
+          { title: 'Bimbingan Alumni UI', url: `https://bimbinganalumniui.com/edukasi/pelajaran/read/${1 + Math.floor(Math.random() * 691)}` },
+          { title: 'Bimbingan Alumni UI', url: `https://bimbinganalumniui.com/edukasi/pelajaran/baca/${1 + Math.floor(Math.random() * 78)}` },
+          { title: 'Bimbingan Alumni UI', url: `https://bimbinganalumniui.com/edukasi/pelajaran/topik/${1 + Math.floor(Math.random() * 590)}` },
+          { title: 'Random Youtube Video', url: 'https://swrdfgd.github.io/RandomYoutubeVideos/' },
+          { title: 'SciSpace', url: 'https://scispace.com/' },
+          { title: 'Animal Spot', url: 'https://www.animalspot.net/' },
+          { title: 'MedlinePlus', url: 'https://medlineplus.gov/' },
+          { title: 'Z-Library Project', url: 'https://z-lib.cc/' },
+          { title: 'Scottish Kilts And Clan History Facebook Forum', url: 'https://web.facebook.com/groups/48433854513/' },
+          { title: 'Fold3', url: `https://www.fold3.com/record/${1 + Math.floor(Math.random() * 83203898)}` },
+          { title: 'ScienceDirect', url: 'https://www.sciencedirect.com/' },
+          { title: 'Gamepressure', url: 'https://www.gamepressure.com/' },
+          { title: 'National Library of Medicine', url: `https://www.ncbi.nlm.nih.gov/datasets/taxonomy/${1 + Math.floor(Math.random() * 5192)}` },
+          { title: 'Sefaria Library', url: 'https://www.sefaria.org/' }
+        ];
+        return;
+      }
+
+      if (cat === 'Mathematics') {
+        sources = [
+          { title: 'mathZpace', url: 'https://swrdfgd.github.io/mathZpace/' },
+          { title: 'Harmonic', url: 'https://harmonic.fun/' }
+        ];
+        return;
+      }
+
+      if (cat === 'Biology') {
+        sources = [
+          { title: 'USDA Plants Database', url: 'https://plants.usda.gov/' },
+          { title: 'U.S. Fish and Wildlife Service', url: 'https://www.fws.gov/' },
+          { title: 'Animal Spot', url: 'https://www.animalspot.net/' }
+        ];
+        return;
+      }
+
+      if (cat === 'Linguistics') {
+        sources = [
+          { title: 'OneLook Thesaurus', url: 'https://onelook.com/thesaurus/' }
+        ];
+      }
+    }
+
+    function refreshButtonHref(title, anchor) {
+      if (title === 'Academia') {
+        anchor.href = `https://www.academia.edu/${1 + Math.floor(Math.random() * 105601664)}`;
+      } else if (title === 'Project Gutenberg') {
+        const sub = Math.random() < 0.5 ? 'files' : 'ebooks';
+        anchor.href = `https://www.gutenberg.org/${sub}/${1 + Math.floor(Math.random() * 52452)}`;
+      } else if (title === 'JAMA Network') {
+        anchor.href = `https://jamanetwork.com/journals/jamaophthalmology/article-abstract/${1 + Math.floor(Math.random() * 621197)}`;
+      } else if (title === 'Universitas Hasanuddin Repository') {
+        anchor.href = `https://repository.unhas.ac.id/id/eprint/${1 + Math.floor(Math.random() * 27688)}`;
+      } else if (title === 'Repository UIN Sumatera Utara') {
+        anchor.href = `http://repository.uinsu.ac.id/${1 + Math.floor(Math.random() * 1210)}`;
+      } else if (title === 'Sriwijaya University Repository') {
+        anchor.href = `https://repository.unsri.ac.id/${1 + Math.floor(Math.random() * 192932)}`;
+      } else if (title === 'E-Books Directory') {
+        anchor.href = `https://www.e-booksdirectory.com/details.php?ebook=${1 + Math.floor(Math.random() * 12507)}`;
+      } else if (title === 'Scribd') {
+        anchor.href = `https://www.scribd.com/document/${1 + Math.floor(Math.random() * 786933720)}`;
+      } else if (title === 'Bimbingan Alumni UI') {
+        const modes = [
+          `https://bimbinganalumniui.com/edukasi/pelajaran/read/${1 + Math.floor(Math.random() * 691)}`,
+          `https://bimbinganalumniui.com/edukasi/pelajaran/baca/${1 + Math.floor(Math.random() * 78)}`,
+          `https://bimbinganalumniui.com/edukasi/pelajaran/topik/${1 + Math.floor(Math.random() * 590)}`
+        ];
+        anchor.href = modes[Math.floor(Math.random() * modes.length)];
+      } else if (title === 'Fold3') {
+        anchor.href = `https://www.fold3.com/record/${1 + Math.floor(Math.random() * 83203898)}`;
+      } else if (title === 'National Library of Medicine') {
+        anchor.href = `https://www.ncbi.nlm.nih.gov/datasets/taxonomy/${1 + Math.floor(Math.random() * 5192)}`;
+      } else if (title === 'SpringerLink' && daftarKata.length > 0) {
+        const randomWord = daftarKata[Math.floor(Math.random() * daftarKata.length)];
+        anchor.href = `https://link.springer.com/search?new-search=true&query=${encodeURIComponent(randomWord)}`;
+      } else if (title === 'U.S. Fish and Wildlife Service' && daftarKata.length > 0) {
+        const randomWord = daftarKata[Math.floor(Math.random() * daftarKata.length)];
+        anchor.href = `https://www.fws.gov/search?keywords=${encodeURIComponent(randomWord)}`;
+      }
+    }
+
+    const grid = document.getElementById('links-grid');
+
+    function generateLinks(count = 12, cat = '') {
+      grid.innerHTML = '';
+      resourceRefresh(cat);
+      const pickedSources = shuffleArray(sources).slice(0, Math.min(count, sources.length));
+
+      pickedSources.forEach((pick, index) => {
+        const anchor = document.createElement('a');
+        anchor.href = pick.url;
+        anchor.target = '_blank';
+        anchor.rel = 'noopener';
+        anchor.id = `lok-button-${index + 1}`;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = pick.title;
+        btn.className = 'math-button';
+        btn.style.background = generateRandomGradient();
+        btn.onclick = () => refreshButtonHref(pick.title, anchor);
+
+        anchor.appendChild(btn);
+        grid.appendChild(anchor);
       });
     }
-	
-	async function updateSearchLinks() {
-	  // pastikan daftarKata sudah terisi
-	  if (daftarKata.length === 0) await tambahKataDariWikipediaRandom();
 
-	  // ambil semua elemen <a>
-	  const allLinks = document.querySelectorAll('a');
+    function selectCategory(el, cat) {
+      document.querySelectorAll('#sidebar-menu a').forEach((a) => a.classList.remove('active-cat'));
+      el.classList.add('active-cat');
+      generateLinks(12, cat);
+      if (daftarKata.length > 0) updateSearchLinks();
+    }
 
-	  allLinks.forEach(a => {
-		const href = a.getAttribute('href') || '';
-		// deteksi jika link springer atau link yang mengandung 'search?'
-		if (href.includes('springer.com')) {
-		  const randomWord = daftarKata[Math.floor(Math.random() * daftarKata.length)];
-		  const newHref = `https://link.springer.com/search?new-search=true&query=${encodeURIComponent(randomWord)}`;
-		  a.setAttribute('href', newHref);
-		}
-		if (href.includes('https://www.fws.gov/')) {
-		  const randomWord = daftarKata[Math.floor(Math.random() * daftarKata.length)];
-		  const newHref = `https://www.fws.gov/search?$keywords=${encodeURIComponent(randomWord)}`;
-		  a.setAttribute('href', newHref);
-		}
-	  });
-	}
-	
+    generateLinks(12, '');
 
-	
-    async function ambilRandomVideoId(apiKey){
-      let keyword='';
-      while(Math.random()<1/2||keyword.length<3){
-        let pilihanKeyword=daftarKata[Math.floor(Math.random()*daftarKata.length)];
-        let bagian=pilihanKeyword.split(/[-–—\/\:.;()\[\]\s]+/);
-        for(let i=0;i<bagian.length;i++){
-          if(Math.random()<1/2) keyword+=bagian[i]+' ';
+    // YOUTUBE RANDOM EXPLORATIONS
+    const videoContainer = document.getElementById('videoContainer');
+    const daftarApi = [
+      'AIzaSyBwwv3LrgSG3NcETgahW-3-_DyP74GwViA',
+      'AIzaSyB7TX3CfUSUBnWnNP9CGBjLzmfIeo6SpfM',
+      'AIzaSyCqKzTy1eRi9ydH7a1E-jgbBfZVNcpOLGQ'
+    ];
+
+    async function tambahKataDariWikipediaRandom(jumlahArtikel = 5) {
+      try {
+        const url = `https://en.wikipedia.org/w/api.php?action=query&list=random&rnlimit=${jumlahArtikel}&format=json&origin=*`;
+        const res = await fetch(url);
+        const data = await res.json();
+        for (const page of data.query.random) {
+          daftarKata.push(page.title);
+          try {
+            const contentUrl = `https://en.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=true&titles=${encodeURIComponent(page.title)}&format=json&origin=*`;
+            const contentRes = await fetch(contentUrl);
+            const contentData = await contentRes.json();
+            const pageId = Object.keys(contentData.query.pages)[0];
+            const text = contentData.query.pages[pageId].extract || '';
+            const words = text.split(/\W+/).filter((w) => w.length > 3);
+            for (let i = 0; i < 5 && i < words.length; i++) {
+              daftarKata.push(words[Math.floor(Math.random() * words.length)]);
+            }
+          } catch (e) {
+            console.error('Failed to get page content:', e);
+          }
+        }
+      } catch (e) {
+        console.error('Failed to get random titles:', e);
+      }
+    }
+
+    function renderVideos(videoIds) {
+      videoContainer.innerHTML = '';
+      videoIds.forEach((vid) => {
+        const card = document.createElement('div');
+        card.className = 'video-card';
+        card.innerHTML = `
+          <iframe src="https://www.youtube.com/embed/${vid}" allowfullscreen loading="lazy"></iframe>
+          <div id="title-${vid}" style="margin-top:0.6rem;font-weight:600;font-size:0.95rem;">Loading title...</div>
+          <a href="https://www.youtube.com/watch?v=${vid}" target="_blank" rel="noopener">Watch on YouTube</a>
+        `;
+        videoContainer.appendChild(card);
+
+        fetch(`https://www.googleapis.com/youtube/v3/videos?id=${vid}&key=${daftarApi[Math.floor(Math.random() * daftarApi.length)]}&part=snippet`)
+          .then((res) => res.json())
+          .then((data) => {
+            const title = data.items?.[0]?.snippet?.title || 'No Title Available';
+            const titleEl = document.getElementById(`title-${vid}`);
+            if (titleEl) titleEl.innerText = title;
+          })
+          .catch(() => {});
+      });
+    }
+
+    async function updateSearchLinks() {
+      if (daftarKata.length === 0) await tambahKataDariWikipediaRandom();
+      if (daftarKata.length === 0) return;
+
+      const allLinks = document.querySelectorAll('#links-grid a');
+      allLinks.forEach((a) => {
+        const href = a.getAttribute('href') || '';
+        if (href.includes('springer.com')) {
+          const randomWord = daftarKata[Math.floor(Math.random() * daftarKata.length)];
+          a.setAttribute('href', `https://link.springer.com/search?new-search=true&query=${encodeURIComponent(randomWord)}`);
+        }
+        if (href.includes('https://www.fws.gov/')) {
+          const randomWord = daftarKata[Math.floor(Math.random() * daftarKata.length)];
+          a.setAttribute('href', `https://www.fws.gov/search?keywords=${encodeURIComponent(randomWord)}`);
+        }
+      });
+    }
+
+    async function ambilRandomVideoId(apiKey) {
+      let keyword = '';
+      let attempts = 0;
+      while ((Math.random() < 0.5 || keyword.length < 3) && attempts < 10) {
+        attempts++;
+        const pilihanKeyword = daftarKata[Math.floor(Math.random() * daftarKata.length)];
+        if (!pilihanKeyword) break;
+        const bagian = pilihanKeyword.split(/[-–—\/\:.;()\[\]\s]+/);
+        for (let i = 0; i < bagian.length; i++) {
+          if (Math.random() < 0.5) keyword += bagian[i] + ' ';
         }
       }
-      keyword=keyword.trim();
-      const encodedKeyword=encodeURIComponent(keyword);
-      const url=`https://www.googleapis.com/youtube/v3/search?part=snippet&maxResults=10&q=${encodedKeyword}&type=video&key=${apiKey}`;
-      const res=await fetch(url);
-      const data=await res.json();
-      const items=data.items;
-      if(items&&items.length>0){return items[Math.floor(Math.random()*items.length)].id.videoId;}
+      keyword = keyword.trim();
+      if (!keyword) return null;
+
+      const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&maxResults=10&q=${encodeURIComponent(keyword)}&type=video&key=${apiKey}`;
+      const res = await fetch(url);
+      const data = await res.json();
+      const items = data.items;
+      if (items && items.length > 0) {
+        return items[Math.floor(Math.random() * items.length)].id.videoId;
+      }
       return null;
     }
-    async function cariVideo(){
+
+    async function cariVideo() {
       videoContainer.innerHTML = '<div class="loading-indicator">Loading videos...</div>';
       await tambahKataDariWikipediaRandom();
-      const apiKey=daftarApi[Math.floor(Math.random()*daftarApi.length)];
-      const videoIds=[];
-      for(let i=0;i<6;i++){
-        const vid=await ambilRandomVideoId(apiKey);
-        if(vid) videoIds.push(vid);
+      const apiKey = daftarApi[Math.floor(Math.random() * daftarApi.length)];
+      const videoIds = [];
+      for (let i = 0; i < 6; i++) {
+        try {
+          const vid = await ambilRandomVideoId(apiKey);
+          if (vid && !videoIds.includes(vid)) videoIds.push(vid);
+        } catch (e) {
+          console.error(e);
+        }
       }
       renderVideos(videoIds);
     }
-	cariVideo().then(updateSearchLinks);
-  </script>
-  
-    <script>
-	
-	function shuffleArray(array) {
-	  const newArray = [...array];
-	  for (let i = newArray.length - 1; i > 0; i--) {
-		const j = Math.floor(Math.random() * (i + 1));
-		[newArray[i], newArray[j]] = [newArray[j], newArray[i]];
-	  }
-	  return newArray;
-	}
-	
-	var sisip = Math.floor(Math.random()*5);
-	var maxResults = 1,
-		daftarweb = ['https://pak-anang.blogspot.com/',
-		'https://www.defantri.com/',
-		'https://www.folderosn.com/',
-		'https://www.aminotes.com/','https://www.knkland.com/','https://randomhakiki.blogspot.com/', 'https://maswody.blogspot.com/', 'https://rom-collector.blogspot.com/', 'https://shuf-fly.blogspot.com/', 'https://wodycoding.blogspot.com/', 'https://sandiahjauzi.blogspot.com/', 'https://sandiahnote.blogspot.com/', 'https://onionputih.blogspot.com/', 'https://idlws.blogspot.com/', 'https://raihanimmadu.blogspot.com/', 'https://nakiribot.blogspot.com/', 'https://nartoh.blogspot.com/', 'https://izuloke123a.blogspot.com/', 
-'https://batik-banten-baru.blogspot.com/',
-'https://kenapa-bro.blogspot.com/',
-'https://gak-guna.blogspot.com/', 
-'https://aksam-blog.blogspot.com/',
-'https://www.herijaya.com/',
-'https://qhazev.blogspot.com/',
-'https://exsharaen.blogspot.com/',
-'https://www.mydreamweddingng.com/',
-'https://www.matanaga.my.id/',
-'https://www.swipestra.com/',
-'https://www.harilibur.me/',
-'https://lsm-kcbi-pusat.blogspot.com/',
-'https://edisugiartonos.blogspot.com/',
-'https://haneeyblog.blogspot.com/',
-'https://genius-bot.blogspot.com/',
-'https://www.ssdigitalblog.in/',
-'https://www.bukupaket.com/',
-'https://www.vagabondbooks.net/',
-'https://www.3o-tech.com/',
-'https://www.blogmantra.net/',
-'https://hampablogadress.blogspot.com/',
-'https://historyandscientist.blogspot.com/',
-'https://www.olandeems.com/',
-'https://www.2carepets.com/',
-'https://www.katabah.com/',
-'https://zamtaki.blogspot.com/',
-'https://alicamodgp.blogspot.com/',
-'https://lab.zleeb.com/',
-'https://langittutorial.blogspot.com/',
-'https://www.davidajipangestu.com/',
-'https://www.markombur.com/',
-'https://www.pramukaria.id/',
-'https://roserubinnn.blogspot.com/',
-'https://hampablogadress.blogspot.com/',
-'https://historyandscientist.blogspot.com/',
-'https://dykaandrian.blogspot.com/',
-'https://lab.zleeb.com/',
-'https://itnows.blogspot.com/',
-'https://perusakhape.blogspot.com/',
-'https://akangnatar.blogspot.com/',
-'https://mrkancilps.blogspot.com/',
-'https://dapurilmiah.blogspot.com/',
-'https://www.digitalpgk.com/',
-'https://www.panduancode.com/',
-'https://shorofmudah.blogspot.com/',
-'https://frk-tal.blogspot.com/',
-'https://mastahteknik.blogspot.com/',
-'http://365caws.blogspot.com/',
-'https://www.traveloffline.us/',
-'https://bakuloreg.blogspot.com/',
-'https://denahmah.blogspot.com/',
-'https://knksub.blogspot.com/',
-'https://www.adipraa.com/',
-'https://pak-anang.blogspot.com/',
-'https://www.kursigoyang.net/',
-'https://mika15purniati.blogspot.com/',
-		],
-		homePage = [];
-		countContainerId = 0,
-		containerId = 'blog-links';
-	function getRandomInt(min, max) {
-		return Math.floor(Math.random() * (max - min + 1)) + min;
-	}
 
+    cariVideo().then(updateSearchLinks);
 
-	function ArlinaRandomPosts(json) {
-		var startIndex = getRandomInt(1, (json.feed.openSearch$totalResults.$t - maxResults));
-		// console.log('Get the post feed start from ' + startIndex + ' until ' + (startIndex + maxResults));
-		document.write('<scr' + 'ipt src="' + homePage[countContainerId] + '/feeds/posts/summary?alt=json-in-script&orderby=updated&start-index=' + startIndex + '&max-results=' + maxResults + '&callback=randomPosts"></scr' + 'ipt>');
-	}
-	function randomPosts(json) {
-		var link, ct = document.getElementById(containerId),
-			entry = shuffleArray(json.feed.entry),
-			skeleton = "";
-			countContainerId++;
-			containerId = 'blog-links' + countContainerId;
-			if (countContainerId-1 == sisip){
-				pilihanSisip = articleLinks[Math.floor(Math.random()*articleLinks.length)];
-				link = pilihanSisip[1]
-				articleTitle = pilihanSisip[0]
-			}
-			else{
-				for (var j = 0, jen = entry[0].link.length; j < jen; j++) {
-					link = (entry[0].link[j].rel == "alternate") ? entry[0].link[j].href : '#';
-				}
-				articleTitle = entry[0].title.$t;
-			}
-			skeleton += '<a href="' + link + '" target="_blank">' + articleTitle + '</a>';
-			ct.innerHTML = skeleton;
-		
-		
-	}
-	
-	for (var i = 0; i < 5; i++){
-		containerId = 'blog-links' + countContainerId;
-		pilihanweb = Math.floor(Math.random()*(daftarweb.length));
-		homePage.push(daftarweb[pilihanweb]);
-		document.write('<scr' + 'ipt src="' + homePage[countContainerId] + '/feeds/posts/summary?alt=json-in-script&max-results=0&callback=ArlinaRandomPosts"></scr' + 'ipt>');
-	}
+    // FOOTER: KOMBINASI ACAK BLOGSPOT + ARTICLELINKS + JSTOR (TANPA BULLET KOSONG)
+    const daftarweb = Array.from(new Set([
+      'https://pak-anang.blogspot.com/',
+      'https://www.defantri.com/',
+      'https://www.folderosn.com/',
+      'https://www.aminotes.com/',
+      'https://www.knkland.com/',
+      'https://randomhakiki.blogspot.com/',
+      'https://maswody.blogspot.com/',
+      'https://rom-collector.blogspot.com/',
+      'https://shuf-fly.blogspot.com/',
+      'https://wodycoding.blogspot.com/',
+      'https://sandiahjauzi.blogspot.com/',
+      'https://sandiahnote.blogspot.com/',
+      'https://onionputih.blogspot.com/',
+      'https://idlws.blogspot.com/',
+      'https://raihanimmadu.blogspot.com/',
+      'https://nakiribot.blogspot.com/',
+      'https://nartoh.blogspot.com/',
+      'https://izuloke123a.blogspot.com/',
+      'https://batik-banten-baru.blogspot.com/',
+      'https://kenapa-bro.blogspot.com/',
+      'https://gak-guna.blogspot.com/',
+      'https://aksam-blog.blogspot.com/',
+      'https://www.herijaya.com/',
+      'https://qhazev.blogspot.com/',
+      'https://exsharaen.blogspot.com/',
+      'https://www.mydreamweddingng.com/',
+      'https://www.matanaga.my.id/',
+      'https://www.swipestra.com/',
+      'https://www.harilibur.me/',
+      'https://lsm-kcbi-pusat.blogspot.com/',
+      'https://edisugiartonos.blogspot.com/',
+      'https://haneeyblog.blogspot.com/',
+      'https://genius-bot.blogspot.com/',
+      'https://www.ssdigitalblog.in/',
+      'https://www.bukupaket.com/',
+      'https://www.vagabondbooks.net/',
+      'https://www.3o-tech.com/',
+      'https://www.blogmantra.net/',
+      'https://hampablogadress.blogspot.com/',
+      'https://historyandscientist.blogspot.com/',
+      'https://www.olandeems.com/',
+      'https://www.2carepets.com/',
+      'https://www.katabah.com/',
+      'https://zamtaki.blogspot.com/',
+      'https://alicamodgp.blogspot.com/',
+      'https://lab.zleeb.com/',
+      'https://langittutorial.blogspot.com/',
+      'https://www.davidajipangestu.com/',
+      'https://www.markombur.com/',
+      'https://www.pramukaria.id/',
+      'https://roserubinnn.blogspot.com/',
+      'https://dykaandrian.blogspot.com/',
+      'https://itnows.blogspot.com/',
+      'https://perusakhape.blogspot.com/',
+      'https://akangnatar.blogspot.com/',
+      'https://mrkancilps.blogspot.com/',
+      'https://dapurilmiah.blogspot.com/',
+      'https://www.digitalpgk.com/',
+      'https://www.panduancode.com/',
+      'https://shorofmudah.blogspot.com/',
+      'https://frk-tal.blogspot.com/',
+      'https://mastahteknik.blogspot.com/',
+      'https://365caws.blogspot.com/',
+      'https://www.traveloffline.us/',
+      'https://bakuloreg.blogspot.com/',
+      'https://denahmah.blogspot.com/',
+      'https://knksub.blogspot.com/',
+      'https://www.adipraa.com/',
+      'https://www.kursigoyang.net/',
+      'https://mika15purniati.blogspot.com/'
+    ]));
+
+    function fetchJsonp(url, timeoutMs = 5500) {
+      return new Promise((resolve, reject) => {
+        const callbackName = 'cb_' + Date.now() + '_' + Math.floor(Math.random() * 1e7);
+        const script = document.createElement('script');
+        let settled = false;
+
+        const cleanup = () => {
+          delete window[callbackName];
+          if (script.parentNode) script.parentNode.removeChild(script);
+        };
+
+        const timer = setTimeout(() => {
+          if (settled) return;
+          settled = true;
+          cleanup();
+          reject(new Error('JSONP timeout'));
+        }, timeoutMs);
+
+        window[callbackName] = (data) => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          cleanup();
+          resolve(data);
+        };
+
+        script.onerror = () => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          cleanup();
+          reject(new Error('JSONP error'));
+        };
+
+        const sep = url.includes('?') ? '&' : '?';
+        script.src = `${url}${sep}callback=${callbackName}`;
+        document.body.appendChild(script);
+      });
+    }
+
+    // Sumber 1: Artikel Acak dari Daftar Blogspot
+    async function fetchRandomBlogspotItem(maxRetries = 4) {
+      for (let attempt = 0; attempt < maxRetries; attempt++) {
+        const rawBase = daftarweb[Math.floor(Math.random() * daftarweb.length)];
+        const baseUrl = rawBase.replace(/^http:\/\//i, 'https://').replace(/\/+$/, '');
+        try {
+          const meta = await fetchJsonp(`${baseUrl}/feeds/posts/summary?alt=json-in-script&max-results=0`);
+          const total = parseInt(meta?.feed?.openSearch$totalResults?.$t || '0', 10);
+          if (!total || total < 1) continue;
+
+          const startIndex = getRandomInt(1, total);
+          const feedData = await fetchJsonp(`${baseUrl}/feeds/posts/summary?alt=json-in-script&orderby=updated&start-index=${startIndex}&max-results=1`);
+          const entry = feedData?.feed?.entry?.[0];
+          if (!entry) continue;
+
+          const altLink = (entry.link || []).find((l) => l.rel === 'alternate')?.href;
+          const title = entry.title?.$t?.trim();
+          if (altLink && title) {
+            return { title, url: altLink };
+          }
+        } catch {
+          // Lanjut ke blog berikutnya secara diam-diam
+        }
+      }
+      throw new Error('Blogspot gagal');
+    }
+
+    // Sumber 2: Artikel Acak dari articleLinks (mathZpace)
+    function getRandomArticleLinkItem() {
+      if (!Array.isArray(articleLinks) || articleLinks.length === 0) {
+        throw new Error('articleLinks kosong');
+      }
+      const pick = articleLinks[Math.floor(Math.random() * articleLinks.length)];
+      if (!pick || !pick[0] || !pick[1]) {
+        throw new Error('Entri articleLinks tidak valid');
+      }
+      return {
+        title: String(pick[0]).trim(),
+        url: String(pick[1]).trim()
+      };
+    }
+
+    // Sumber 3: Artikel JSTOR Acak (Kombinasi 3 Metode Diacak)
+    async function jstorMethodMultiBlockRng(maxRetries = 10) {
+      const ranges = [
+        [100000, 4500000],
+        [20000000, 27500000],
+        [40000000, 49000000]
+      ];
+      for (let attempt = 1; attempt <= maxRetries; attempt++) {
+        const [min, max] = ranges[Math.floor(Math.random() * ranges.length)];
+        const randomId = getRandomInt(min, max);
+        const res = await fetch(`https://api.crossref.org/works/10.2307/${randomId}`);
+        if (!res.ok) continue;
+
+        const data = await res.json();
+        const work = data.message;
+        const title = work.title?.[0]?.trim();
+        if (!title) continue;
+        if (title.toLowerCase() === 'review' && attempt < maxRetries - 2) continue;
+
+        return {
+          title,
+          url: `https://www.jstor.org/stable/${randomId}`
+        };
+      }
+      throw new Error('JSTOR RNG habis');
+    }
+
+    async function jstorMethodCrossRefSample() {
+      const res = await fetch('https://api.crossref.org/prefixes/10.2307/works?filter=type:journal-article&sample=5');
+      if (!res.ok) throw new Error('CrossRef sample gagal');
+      const data = await res.json();
+      const items = data.message?.items || [];
+      if (items.length === 0) throw new Error('CrossRef kosong');
+
+      const work = items.find((item) => item.title?.[0]?.trim().toLowerCase() !== 'review') || items[0];
+      const title = work.title?.[0]?.trim();
+      if (!title) throw new Error('Tanpa judul');
+
+      const suffix = work.DOI.replace(/^10\.2307\//i, '');
+      return {
+        title,
+        url: `https://www.jstor.org/stable/${suffix}`
+      };
+    }
+
+    async function jstorMethodOpenAlexSample() {
+      const seed = getRandomInt(1, 999999);
+      const res = await fetch(`https://api.openalex.org/works?filter=locations.landing_page_url.search:jstor.org/stable,type:article&sample=5&seed=${seed}`);
+      if (!res.ok) throw new Error('OpenAlex gagal');
+      const data = await res.json();
+      const results = data.results || [];
+
+      for (const work of results) {
+        const jstorLoc = (work.locations || []).find(
+          (loc) => loc.landing_page_url && /jstor\.org\/stable\//i.test(loc.landing_page_url)
+        );
+        if (jstorLoc && work.title) {
+          return {
+            title: work.title.trim(),
+            url: jstorLoc.landing_page_url
+          };
+        }
+      }
+      throw new Error('Tidak ada URL JSTOR di sampel OpenAlex');
+    }
+
+    async function fetchRandomJstorItem() {
+      const methods = shuffleArray([
+        jstorMethodMultiBlockRng,
+        jstorMethodCrossRefSample,
+        jstorMethodOpenAlexSample
+      ]);
+      for (const fn of methods) {
+        try {
+          return await fn();
+        } catch {
+          // Beralih ke metode acak berikutnya
+        }
+      }
+      throw new Error('Semua metode JSTOR gagal');
+    }
+
+    function appendFooterPill(listEl, item, seenUrls) {
+      if (!item || !item.title || !item.url || seenUrls.has(item.url)) return false;
+      seenUrls.add(item.url);
+
+      const li = document.createElement('li');
+      li.className = 'blog-links';
+
+      const a = document.createElement('a');
+      a.href = item.url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = item.title;
+
+      li.appendChild(a);
+      listEl.appendChild(li);
+      return true;
+    }
+
+    async function populateFooterLinks(totalSlots = 5) {
+      const listEl = document.getElementById('footer-links-list');
+      listEl.innerHTML = '';
+      const seenUrls = new Set();
+
+      const allTypes = ['jstor', 'blogspot', 'articleLinks'];
+      const slotPlan = ['jstor', 'blogspot'];
+      if (Array.isArray(articleLinks) && articleLinks.length > 0) {
+        slotPlan.push('articleLinks');
+      }
+      while (slotPlan.length < totalSlots) {
+        slotPlan.push(allTypes[Math.floor(Math.random() * allTypes.length)]);
+      }
+
+      const randomizedPlan = shuffleArray(slotPlan);
+
+      await Promise.all(
+        randomizedPlan.map(async (primaryType) => {
+          const order = [
+            primaryType,
+            ...shuffleArray(allTypes.filter((t) => t !== primaryType))
+          ];
+
+          for (const type of order) {
+            try {
+              let item = null;
+              if (type === 'articleLinks') {
+                item = getRandomArticleLinkItem();
+              } else if (type === 'jstor') {
+                item = await fetchRandomJstorItem();
+              } else {
+                item = await fetchRandomBlogspotItem();
+              }
+              if (appendFooterPill(listEl, item, seenUrls)) return;
+            } catch {
+              // Coba cadangan berikutnya; jika semua gagal, tidak ada elemen kosong yang ditambahkan
+            }
+          }
+        })
+      );
+    }
+
+    populateFooterLinks(5);
   </script>
 </body>
 </html>
