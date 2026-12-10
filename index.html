@@ -546,7 +546,8 @@
           { title: 'ScienceDirect', url: 'https://www.sciencedirect.com/' },
           { title: 'Gamepressure', url: 'https://www.gamepressure.com/' },
           { title: 'National Library of Medicine', url: `https://www.ncbi.nlm.nih.gov/datasets/taxonomy/${1 + Math.floor(Math.random() * 5192)}` },
-          { title: 'Sefaria Library', url: 'https://www.sefaria.org/' }
+          { title: 'Sefaria Library', url: 'https://www.sefaria.org/' },
+		  { title: 'Sederet Kamus', url: `https://www.sederet.com/en-en/${1 + Math.floor(Math.random() * 202994)}/` },
         ];
         return;
       }
@@ -570,7 +571,8 @@
 
       if (cat === 'Linguistics') {
         sources = [
-          { title: 'OneLook Thesaurus', url: 'https://onelook.com/thesaurus/' }
+          { title: 'OneLook Thesaurus', url: 'https://onelook.com/thesaurus/' },
+		  { title: 'Sederet Kamus', url: `https://www.sederet.com/en-en/${1 + Math.floor(Math.random() * 202994)}/` },
         ];
       }
     }
@@ -604,6 +606,8 @@
         anchor.href = `https://www.fold3.com/record/${1 + Math.floor(Math.random() * 83203898)}`;
       } else if (title === 'National Library of Medicine') {
         anchor.href = `https://www.ncbi.nlm.nih.gov/datasets/taxonomy/${1 + Math.floor(Math.random() * 5192)}`;
+      } else if (title === 'Sederet Kamus') {
+        anchor.href = `https://www.sederet.com/en-en/${1 + Math.floor(Math.random() * 202994)}/`;
       } else if (title === 'SpringerLink' && daftarKata.length > 0) {
         const randomWord = daftarKata[Math.floor(Math.random() * daftarKata.length)];
         anchor.href = `https://link.springer.com/search?new-search=true&query=${encodeURIComponent(randomWord)}`;
